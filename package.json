@@ -17,15 +17,28 @@
   "build": {
     "appId": "uk.gdev.glag",
     "productName": "gLag",
-    "files": ["main.js", "preload.js", "lib/**", "renderer/**", "data/**", "package.json"],
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "renderer/**",
+      "data/**",
+      "package.json"
+    ],
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "requestedExecutionLevel": "requireAdministrator"
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "gLag-Setup-${version}.${ext}"
     },
-    "artifactName": "gLag-${version}-${target}.${ext}"
+    "portable": {
+      "artifactName": "gLag-Portable-${version}.${ext}"
+    }
   }
 }
