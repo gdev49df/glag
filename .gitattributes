@@ -1,0 +1,2 @@
+*.sh text eol=lf
+server/glag-add-peer text eol=lf

@@ -95,13 +95,15 @@ const t = async (name, fn) => { await fn(); passed++; console.log('ok  ', name);
   await t('probe: реальный замер против server/echo (python), потери при недоступном порте', async () => {
     // вырезаем echo.py из setup.sh, чтобы тестировать именно то, что уйдёт на сервер
     const fs = require('fs');
-    const sh = fs.readFileSync(path.join(__dirname, '..', 'server', 'setup.sh'), 'utf8');
+    const sh = fs.readFileSync(path.join(__dirname, '..', 'server', 'setup.sh'), 'utf8').replace(/\r\n/g, '\n');
     const py = sh.match(/cat > \/opt\/glag\/echo\.py <<'EOF'\n([\s\S]*?)\nEOF/)[1];
     const f = path.join(require('os').tmpdir(), 'glag-echo-test.py');
     fs.writeFileSync(f, py);
     const port = 40000 + Math.floor(Math.random() * 10000);
-    const p = spawn('python3', [f], { env: { ...process.env, ECHO_PORT: String(port) } });
-    await new Promise((r) => setTimeout(r, 400));
+    const exe = ['python3', 'python'].find((c) => require('child_process').spawnSync(c, ['--version']).status === 0);
+    if (!exe) { console.log('     (python не найден — живой замер пропущен)'); return; }
+    const p = spawn(exe, [f], { env: { ...process.env, ECHO_PORT: String(port) } });
+    await new Promise((r) => setTimeout(r, 600));
     try {
       const s = await probe('127.0.0.1', port, { count: 6, interval: 30, timeout: 300 });
       assert.strictEqual(s.loss, 0);
