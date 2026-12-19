@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Использование: glag-add-peer "<название>" <публичный ключ клиента>
+# Печатает JSON-профиль сервера — вставьте его в приложение gLag («+ Добавить»).
+set -euo pipefail
+
+[ "$(id -u)" = 0 ] || { echo "Запустите от root" >&2; exit 1; }
+[ $# -eq 2 ] || { echo 'Использование: glag-add-peer "Название" <публичный ключ>' >&2; exit 1; }
+
+NAME="$1"
+KEY="$2"
+
+[[ "$KEY" =~ ^[A-Za-z0-9+/]{43}=$ ]] || { echo "Некорректный публичный ключ" >&2; exit 1; }
+[[ "$NAME" =~ ^[A-Za-z0-9\ _-]{1,40}$ ]] || { echo "Название: латиница, цифры, пробел, - и _ (до 40 символов)" >&2; exit 1; }
+
+# shellcheck disable=SC1091
+. /etc/glag/env
+PEERS=/etc/glag/peers
+
+IP="$(awk -v k="$KEY" '$1==k {print $2}' "$PEERS")"
+if [ -z "$IP" ]; then
+  LAST="$(awk '{split($2,a,"."); if (a[4]>m) m=a[4]} END {print m+0}' "$PEERS")"
+  N=$(( LAST < 1 ? 2 : LAST + 1 ))
+  [ "$N" -le 254 ] || { echo "Закончились адреса в подсети" >&2; exit 1; }
+  IP="${SUBNET}.${N}"
+  printf '%s %s %s\n' "$KEY" "$IP" "${NAME// /_}" >> "$PEERS"
+  printf '\n[Peer]\n# %s\nPublicKey = %s\nAllowedIPs = %s/32\n' "$NAME" "$KEY" "$IP" >> /etc/wireguard/wg0.conf
+  wg set wg0 peer "$KEY" allowed-ips "${IP}/32"
+fi
+
+SERVER_PUB="$(cat /etc/wireguard/server.pub)"
+printf '{\n  "name": "%s",\n  "host": "%s",\n  "port": %s,\n  "echoPort": %s,\n  "serverPublicKey": "%s",\n  "address": "%s/32"\n}\n' \
+  "$NAME" "$PUBLIC_HOST" "$WG_PORT" "$ECHO_PORT" "$SERVER_PUB" "$IP"

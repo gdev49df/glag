@@ -1,0 +1,31 @@
+{
+  "name": "glag",
+  "version": "0.1.0",
+  "description": "gLag — свой сервис маршрутизации игрового трафика через собственные серверы",
+  "main": "main.js",
+  "author": "gDev",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "uk.gdev.glag",
+    "productName": "gLag",
+    "files": ["main.js", "preload.js", "lib/**", "renderer/**", "data/**", "package.json"],
+    "win": {
+      "target": ["nsis", "portable"],
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "gLag-${version}-${target}.${ext}"
+  }
+}

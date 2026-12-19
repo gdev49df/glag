@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>gLag</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="dot" id="dot"></span><b>gLag</b><small>маршрутизация для CS2</small></div>
+    <div class="status" id="status">Отключено</div>
+  </header>
+
+  <div class="warn hidden" id="wgWarn">
+    WireGuard не найден. Установите его — клиент использует его как движок туннеля.
+    <button id="wgInstall" class="link">Скачать WireGuard</button>
+  </div>
+
+  <main>
+    <section class="panel servers">
+      <div class="panel-head">
+        <h2>Серверы</h2>
+        <div class="row">
+          <button id="refresh" class="ghost">Обновить пинг</button>
+          <button id="addBtn" class="ghost">+ Добавить</button>
+        </div>
+      </div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty hidden">
+        Серверов пока нет.<br>Поставьте <code>server/setup.sh</code> на VPS, получите профиль и нажмите «Добавить».
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <button id="main" class="big">Подключить</button>
+        <label class="check"><input type="checkbox" id="auto"> Автовыбор лучшего маршрута</label>
+        <p class="hint">Раз в 30 секунд замеряет серверы и переключается, только если новый лучше текущего минимум на 15%.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Ваш ключ</h2>
+        <p class="hint">Публичный ключ клиента — передайте его команде <code>glag-add-peer</code> на сервере.</p>
+        <div class="row">
+          <input id="pub" readonly>
+          <button id="copyKey" class="ghost">Копировать</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Диапазоны игры</h2>
+        <p class="hint">Через туннель идёт только трафик в эти подсети (по одной на строку).</p>
+        <textarea id="ranges" rows="5" spellcheck="false"></textarea>
+        <button id="saveRanges" class="ghost">Сохранить</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer><pre id="log"></pre><span>Разработано gDev</span></footer>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2>Добавить сервер</h2>
+    <p class="hint">Вставьте JSON-профиль, который напечатал <code>glag-add-peer</code>.</p>
+    <textarea id="profile" rows="9" spellcheck="false" placeholder='{"name":"Frankfurt","host":"1.2.3.4",...}'></textarea>
+    <div class="row end">
+      <button value="cancel" class="ghost">Отмена</button>
+      <button id="dlgOk" value="ok" class="primary">Добавить</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

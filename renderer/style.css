@@ -1,0 +1,59 @@
+:root {
+  --bg: #0e1014; --panel: #161a21; --line: #252b36; --text: #e8ecf3; --mute: #8a93a3;
+  --accent: #5b8cff; --accent2: #7a5bff; --good: #3ddc97; --mid: #ffc857; --bad: #ff5d6c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+.app { display: flex; flex-direction: column; height: 100%; padding: 16px 20px 10px; gap: 12px;
+  background: radial-gradient(900px 400px at 85% -10%, rgba(91,140,255,.12), transparent 60%); }
+header { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.brand small { color: var(--mute); font-size: 12px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 10px var(--bad); }
+.dot.on { background: var(--good); box-shadow: 0 0 12px var(--good); }
+.status { color: var(--mute); }
+.warn { background: rgba(255,200,87,.1); border: 1px solid rgba(255,200,87,.35); border-radius: 10px; padding: 8px 12px; }
+.hidden { display: none !important; }
+main { flex: 1; display: grid; grid-template-columns: 1fr 320px; gap: 14px; min-height: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.servers { display: flex; flex-direction: column; min-height: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+h2 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); font-weight: 600; }
+.panel-head h2 { margin: 0; }
+.side { display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+.list { overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.card { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center;
+  padding: 12px 14px; border-radius: 12px; background: #1b2029; border: 1px solid var(--line); cursor: pointer; }
+.card:hover { border-color: #384050; }
+.card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.card.best .name::after { content: "лучший"; margin-left: 8px; font-size: 11px; color: var(--good);
+  border: 1px solid var(--good); border-radius: 6px; padding: 0 6px; }
+.name { font-weight: 600; }
+.sub { color: var(--mute); font-size: 12px; }
+.ping { font-size: 20px; font-weight: 700; min-width: 74px; text-align: right; }
+.ping.good { color: var(--good); } .ping.mid { color: var(--mid); } .ping.bad { color: var(--bad); }
+.metrics { color: var(--mute); font-size: 12px; text-align: right; min-width: 90px; }
+.x { background: none; border: 0; color: var(--mute); cursor: pointer; font-size: 16px; }
+.x:hover { color: var(--bad); }
+.empty { color: var(--mute); text-align: center; padding: 40px 10px; }
+button { font: inherit; color: var(--text); cursor: pointer; }
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: 9px; padding: 6px 12px; }
+.ghost:hover { border-color: var(--accent); }
+.primary { background: var(--accent); border: 0; border-radius: 9px; padding: 7px 16px; }
+.link { background: none; border: 0; color: var(--accent); text-decoration: underline; }
+.big { width: 100%; padding: 14px; border: 0; border-radius: 12px; font-size: 16px; font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 10px; }
+.big.on { background: #2a303c; }
+.big:disabled { opacity: .5; cursor: wait; }
+.check { display: flex; gap: 8px; align-items: center; }
+.hint { color: var(--mute); font-size: 12px; margin: 6px 0; }
+.row { display: flex; gap: 8px; } .row.end { justify-content: flex-end; margin-top: 10px; }
+input, textarea { width: 100%; background: #0f1218; color: var(--text); border: 1px solid var(--line);
+  border-radius: 9px; padding: 8px; font: 12px Consolas, monospace; }
+textarea { resize: vertical; margin-bottom: 8px; }
+code { background: #0f1218; padding: 1px 5px; border-radius: 5px; }
+footer { display: flex; justify-content: space-between; align-items: flex-end; color: var(--mute); font-size: 11px; gap: 12px; }
+#log { margin: 0; height: 56px; overflow: auto; flex: 1; font: 11px Consolas, monospace; white-space: pre-wrap; }
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; width: 460px; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
